@@ -2579,11 +2579,11 @@ function Tile({
 }
 // Colocacion de las tarjetas del portfolio (ref. kononenkogroup.com/work).
 const PATRON_K = [
-  [{ col: 1, span: 5, ar: 'ar-32', baja: '0px' },   { col: 7, span: 6, ar: 'ar-32', baja: '9vw' }],
-  [{ col: 1, span: 3, ar: 'ar-11', baja: '11vw' },  { col: 5, span: 5, ar: 'ar-43', baja: '0px' }],
-  [{ col: 6, span: 6, ar: 'ar-169', baja: '0px' }],
-  [{ col: 4, span: 3, ar: 'ar-11', baja: '0px' }],
-  [{ col: 1, span: 6, ar: 'ar-32', baja: '8vw' },   { col: 8, span: 5, ar: 'ar-32', baja: '0px' }]
+  [{ col: 1, span: 6, ar: 'ar-32', baja: '0px' },   { col: 7, span: 6, ar: 'ar-32', baja: '9vw' }],
+  [{ col: 1, span: 4, ar: 'ar-11', baja: '11vw' },  { col: 6, span: 7, ar: 'ar-43', baja: '0px' }],
+  [{ col: 4, span: 9, ar: 'ar-169', baja: '0px' }],
+  [{ col: 2, span: 5, ar: 'ar-11', baja: '0px' }],
+  [{ col: 1, span: 7, ar: 'ar-32', baja: '8vw' },   { col: 8, span: 5, ar: 'ar-32', baja: '0px' }]
 ];
 function HomeGallery() {
   const [filter, setFilter] = useState('all');
@@ -2632,7 +2632,7 @@ function HomeGallery() {
     className: "kcel reveal",
     style: { gridColumn: c.col + " / span " + c.span, "--baja": c.baja }
   }, /*#__PURE__*/React.createElement(Tile, {
-    lay: "pair",
+    lay: c.span > 6 ? "full" : "pair",
     data: {
       ...pr.cover,
       ar: c.ar,
