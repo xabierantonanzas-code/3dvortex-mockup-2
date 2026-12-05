@@ -3554,9 +3554,7 @@ function Services() {
       textTransform: 'uppercase',
       color: 'var(--muted)'
     }
-  }, t(s.tag))), /*#__PURE__*/React.createElement("div", {
-    className: "arr"
-  }, "→")))));
+  }, t(s.tag)))))));
 }
 function CTA() {
   return /*#__PURE__*/React.createElement("section", {
