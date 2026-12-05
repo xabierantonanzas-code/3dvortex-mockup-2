@@ -92,13 +92,13 @@ h = cambia(h, "  /* Aspect ratio helpers */", '''  /* ===== Imagen de cabecera d
   @media(max-width:720px){ .hero-img{height:62vw} .hero-img .pie{left:20px; bottom:16px; font-size:10px} .hero-img + .statement{padding-top:52px} }
 
   /* ===== Portfolio en dos columnas desplazadas, con aire (ref. vizio3.com) ===== */
-  .cluster{padding-bottom:120px}
-  .cluster .cols{display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(36px,5.6vw,96px); align-items:start; max-width:1180px; margin:26px auto 0}
-  .cluster .cols .col{display:flex; flex-direction:column; gap:clamp(36px,5.6vw,96px); min-width:0}
-  .cluster .cols .col:nth-child(2){margin-top:clamp(72px,13vw,210px)}
+  .cluster{padding-bottom:170px}
+  .cluster .cols{display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(48px,9vw,150px); align-items:start; max-width:1180px; margin:40px auto 0}
+  .cluster .cols .col{display:flex; flex-direction:column; gap:clamp(64px,11vw,180px); min-width:0}
+  .cluster .cols .col:nth-child(2){margin-top:clamp(96px,17vw,280px)}
   @media(max-width:720px){
     .cluster{padding-bottom:56px}
-    .cluster .cols{display:flex; flex-direction:column; gap:22px; margin-top:0}
+    .cluster .cols{display:flex; flex-direction:column; gap:44px; margin-top:0}
     .cluster .cols .col{display:contents}
   }
 
