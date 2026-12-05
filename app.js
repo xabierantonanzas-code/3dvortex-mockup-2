@@ -2094,6 +2094,20 @@ function Pic(props) {
     /*#__PURE__*/React.createElement("img", resto));
 }
 
+// Las tipografias de los titulares, pedidas a proposito y con un tope de 3 s:
+// ningun titular se descubre antes, para que no se vea con la de reserva.
+const FUENTES_LISTAS = (() => {
+  try {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    const pide = Promise.all([
+      document.fonts.load('400 1em "Instrument Serif"'),
+      document.fonts.load('italic 400 1em "Instrument Serif"'),
+      document.fonts.load('300 1em "Inter"')
+    ]).then(() => document.fonts.ready);
+    return Promise.race([pide, new Promise(r => setTimeout(r, 3000))]).catch(() => {});
+  } catch (e) { return Promise.resolve(); }
+})();
+
 // ========== MOVIMIENTO (ref. kononenkogroup.com) ==========
 // Titular que entra palabra a palabra desde detras de una mascara. `partes`
 // es una lista de textos; un par ["em", texto] lo envuelve en esa etiqueta.
@@ -2116,7 +2130,7 @@ function TW({ tag, cls, partes }) {
       });
     };
     mide();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mide);
+    FUENTES_LISTAS.then(mide);
     window.addEventListener('resize', mide);
     return () => window.removeEventListener('resize', mide);
   });
@@ -2266,7 +2280,7 @@ function useReveal(dep) {
     // Los titulares que entran palabra a palabra esperan a estar bien dentro
     // de la pantalla: si arrancan asomando por abajo, cuando se llega a
     // mirarlos la animacion ya va por el final y parece un tiron.
-    const ioPal = new IntersectionObserver(e => alVer(ioPal)(e), {
+    const ioPal = new IntersectionObserver(e => FUENTES_LISTAS.then(() => alVer(ioPal)(e)), {
       threshold: .55,
       rootMargin: "0px 0px -9% 0px"
     });

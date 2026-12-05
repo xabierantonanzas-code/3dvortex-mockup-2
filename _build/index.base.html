@@ -41,6 +41,9 @@
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
+<!-- Las tipografias de los titulares, por delante de todo lo demas -->
+<link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-latin-400-italic.woff2" crossorigin />
 <link rel="stylesheet" href="/fonts/fonts.css"/>
 <link rel="stylesheet" href="/vendor/pannellum.css"/>
 <script src="/vendor/pannellum.js"></script>
@@ -342,7 +345,7 @@
   /* Titulares: cada palabra sube desde detras de su mascara, una tras otra. */
   .pal.reveal{opacity:1; transform:none}
   .pal .w{display:inline-block; overflow:hidden; vertical-align:top; padding:0 .07em .16em 0; margin:0 -.07em -.16em 0}
-  .pal .wi{display:inline-block; transform:translateY(108%); transition:transform 1.2s cubic-bezier(.33,.9,.3,1); transition-delay:calc(var(--l,0) * 130ms)}
+  .pal .wi{display:inline-block; transform:translateY(125%); transition:transform 1.2s cubic-bezier(.33,.9,.3,1); transition-delay:calc(var(--l,0) * 130ms)}
   .pal.in .wi{transform:none}
   .pal .nb{white-space:nowrap}
   /* Fotos del portfolio: se descubren de arriba abajo mientras se asientan. */

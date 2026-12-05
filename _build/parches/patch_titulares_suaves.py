@@ -50,7 +50,7 @@ p.write_text(s.replace(viejo, nuevo), encoding="utf-8")
 p = SITE / "_build" / "index.base.html"
 h = p.read_text(encoding="utf-8")
 a = "  .pal .wi{display:inline-block; transform:translateY(112%); transition:transform 1.15s cubic-bezier(.19,1,.22,1); transition-delay:calc(var(--i,0) * 38ms); will-change:transform}"
-b = "  .pal .wi{display:inline-block; transform:translateY(108%); transition:transform 1.25s cubic-bezier(.33,.9,.3,1); transition-delay:calc(var(--i,0) * 55ms)}"
+b = "  .pal .wi{display:inline-block; transform:translateY(125%); transition:transform 1.25s cubic-bezier(.33,.9,.3,1); transition-delay:calc(var(--i,0) * 55ms)}"
 assert h.count(a) == 1
 p.write_text(h.replace(a, b), encoding="utf-8")
 print("ok")
