@@ -2288,7 +2288,7 @@ function useReveal(dep) {
     // pegado al borde inferior, donde el margen de arriba no lo dejaria entrar
     // nunca: se descubre sin mas en cuanto hay tipografia.
     els.forEach(el => {
-      if (el.closest(".hero-img")) FUENTES_LISTAS.then(() => el.classList.add("in"));
+      if (el.closest(".hero-img, .phero")) FUENTES_LISTAS.then(() => el.classList.add("in"));
       else (el.classList.contains("pal") ? ioPal : io).observe(el);
     });
     return () => { io.disconnect(); ioPal.disconnect(); };
@@ -2376,6 +2376,22 @@ function useCounter(target, active, dur = 1500) {
 // ========== COMPONENTS ==========
 function Nav({ lang, setLang }) {
   const [open, setOpen] = useState(false);
+  // Sobre una foto de cabecera el menu va en blanco, con un velo detras; en el
+  // resto de la pagina se invierte contra lo que tenga debajo.
+  const [sobreFoto, setSobreFoto] = useState(false);
+  const miraFoto = () => {
+    const h = document.querySelector('.hero-img, .phero');
+    setSobreFoto(!!h && h.getBoundingClientRect().bottom > 70);
+  };
+  useEffect(() => {
+    window.addEventListener('scroll', miraFoto, { passive: true });
+    window.addEventListener('resize', miraFoto);
+    return () => {
+      window.removeEventListener('scroll', miraFoto);
+      window.removeEventListener('resize', miraFoto);
+    };
+  }, []);
+  useEffect(miraFoto);   // tambien al cambiar de vista
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => {
@@ -2398,7 +2414,7 @@ function Nav({ lang, setLang }) {
     "aria-label": l === 'de' ? 'Auf Deutsch wechseln' : l === 'it' ? "Passa all'italiano" : 'Switch to English'
   }, l.toUpperCase()))));
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("nav", {
-    className: "nav"
+    className: "nav" + (sobreFoto ? " sobre-foto" : "")
   }, /*#__PURE__*/React.createElement("div", {
     className: "wrap nav-inner"
   }, /*#__PURE__*/React.createElement("div", {
@@ -2678,7 +2694,7 @@ function HomeGallery() {
     className: "kfila"
   }, fila.map(([pr, c]) => /*#__PURE__*/React.createElement("div", {
     key: pr.slug,
-    className: "kcel reveal",
+    className: "kcel reveal" + (pr.service === 'print' ? ' con-filo' : ''),
     style: { gridColumn: c.col + " / span " + c.span, "--baja": c.baja }
   }, /*#__PURE__*/React.createElement(Tile, {
     lay: c.span > 6 ? "full" : "pair",
@@ -2699,11 +2715,11 @@ function HomeGallery() {
     className: "kc"
   }, t(pr.cat))))))))));
 }
-function ProjectInfo({ proj }) {
-  const i = INFO[proj.slug];
-  if (!i) return null;
+function ProjectInfo({ proj, slug, pi, onPano }) {
+  const i = INFO[proj.slug] || {};
   const e = React.createElement;
   const filas = [
+    [t("Project · ").replace(/\s*·\s*$/, ''), String(pi + 1).padStart(2, '0') + " / " + String(PROJECTS.length).padStart(2, '0')],
     i.by ? [t("Commissioned by"), i.by.url ? e("a", { href: i.by.url, target: "_blank", rel: "noopener" }, i.by.n, " \u2197") : i.by.n] : null,
     i.client ? [t("Client"), t(i.client)] : null,
     proj.place ? [t("Location"), proj.place] : null,
@@ -2711,12 +2727,29 @@ function ProjectInfo({ proj }) {
     i.ctx ? [t("Brief"), t(i.ctx)] : null,
     i.svc ? [t("Our work"), t(i.svc)] : null
   ].filter(Boolean);
-  return e("div", { className: "pinfo reveal" },
+  const otras = hermanas(slug).filter(h => h.cat !== proj.cat);
+  // Datos pequeños a la izquierda; la descripcion, grande, a la derecha.
+  return e("div", { className: "pinfo" },
+    e("div", { className: "pi-izq reveal" },
+      e("dl", { className: "pi-dl" }, filas.map(([k, v]) =>
+        e(React.Fragment, { key: k }, e("dt", null, k), e("dd", null, v)))),
+      e("div", { className: "pmeta" },
+        e("span", null, t(proj.cat)),
+        otras.map(h => e("a", { key: h.slug, className: "pill-otra", href: urlProyecto(h.slug) }, t(h.cat), " \u2192")),
+        proj.has360 && e("button", {
+          type: "button",
+          className: "pill360",
+          onClick: () => {
+            const first = proj.rows.flatMap(r => r.items).find(x => x.pano);
+            if (first) onPano(first.pano);
+          }
+        }, t("⟳ Enter 360° Virtual Tour")))),
     e("div", { className: "pi-txt" },
-      i.sub ? e("p", { className: "pi-sub" }, t(i.sub)) : null,
-      i.desc ? e("p", { className: "pi-desc" }, t(i.desc)) : null),
-    filas.length ? e("dl", { className: "pi-dl" }, filas.map(([k, v]) =>
-      e(React.Fragment, { key: k }, e("dt", null, k), e("dd", null, v)))) : null);
+      (i.sub || i.desc) ? e(TW, {
+        tag: "p",
+        cls: "pi-grande",
+        partes: [[i.sub ? t(i.sub).replace(/[.\s]+$/, '') + '.' : '', i.desc ? t(i.desc) : ''].filter(Boolean).join(' ')]
+      }) : null));
 }
 function VideoBlock({ v, title }) {
   const ref = useRef(null);
@@ -2762,36 +2795,32 @@ function ProjectPage({
   });
   const prev = PROJECTS[(pi - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(pi + 1) % PROJECTS.length];
+  const info = INFO[proj.slug] || {};
+  const portada = proj.cover.img2 || proj.cover.img;
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("section", {
+    className: "phero"
+  }, /*#__PURE__*/React.createElement(Pic, {
+    src: portada,
+    sizes: "100vw",
+    alt: `${t(proj.title)}${proj.place ? ', ' + proj.place : ''} — ${t(proj.cat)} ${t("by 3D Vortex")}`,
+    loading: "eager",
+    fetchpriority: "high",
+    style: { objectPosition: proj.cover.fit || '50% 50%' }
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "phero-in"
+  }, /*#__PURE__*/React.createElement(TW, { tag: "h1", cls: "phero-t", partes: [t(proj.title)] }),
+  info.year ? /*#__PURE__*/React.createElement("div", { className: "phero-n", "aria-hidden": "true" }, info.year) : null)),
+  /*#__PURE__*/React.createElement("section", {
     className: "pview"
   }, /*#__PURE__*/React.createElement("div", {
     className: "wrap"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "kicker reveal"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "bar"
-  }), t("Project · "), String(pi + 1).padStart(2, '0'), " / ", String(PROJECTS.length).padStart(2, '0')), /*#__PURE__*/React.createElement("h1", {
-    className: "reveal"
-  }, t(proj.title), /*#__PURE__*/React.createElement("span", {
-    className: "dot-end"
-  }, ".")), /*#__PURE__*/React.createElement("div", {
-    className: "pmeta reveal"
-  }, /*#__PURE__*/React.createElement("span", null, t(proj.cat)), hermanas(slug).filter(h => h.cat !== proj.cat).map(h =>
-    /*#__PURE__*/React.createElement("a", {
-      key: h.slug,
-      className: "pill-otra",
-      href: urlProyecto(h.slug)
-    }, t(h.cat), " \u2192")), proj.has360 && /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    className: "pill360",
-    onClick: () => {
-      const first = proj.rows.flatMap(r => r.items).find(x => x.pano);
-      if (first) onPano(first.pano);
-    }
-  }, t("⟳ Enter 360° Virtual Tour"))), /*#__PURE__*/React.createElement(ProjectInfo, {
-    proj: proj
+  }, /*#__PURE__*/React.createElement(ProjectInfo, {
+    proj: proj,
+    slug: slug,
+    pi: pi,
+    onPano: onPano
   }))), /*#__PURE__*/React.createElement("section", {
-    className: "cluster"
+    className: "cluster pgal" + (proj.service === 'print' ? ' con-filo' : '')
   }, /*#__PURE__*/React.createElement("div", {
     className: "wrap"
   }, proj.rows.map((row, ri) => row.video ? /*#__PURE__*/React.createElement(VideoBlock, {
@@ -3554,10 +3583,7 @@ function Services() {
   }, t(s.d), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
-      fontFamily: 'var(--font-mono)',
-      fontSize: 11,
-      letterSpacing: '.14em',
-      textTransform: 'uppercase',
+      fontSize: 12.5,
       color: 'var(--muted)'
     }
   }, t(s.tag)))))));
@@ -3661,10 +3687,7 @@ function Contact() {
     className: "reveal"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: 'var(--font-mono)',
-      fontSize: 11,
-      letterSpacing: '.22em',
-      textTransform: 'uppercase',
+      fontSize: 12.5,
       color: 'var(--muted)',
       marginBottom: 20
     }
