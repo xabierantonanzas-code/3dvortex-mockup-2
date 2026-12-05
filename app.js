@@ -2284,7 +2284,13 @@ function useReveal(dep) {
       threshold: .55,
       rootMargin: "0px 0px -9% 0px"
     });
-    els.forEach(el => (el.classList.contains("pal") ? ioPal : io).observe(el));
+    // Lo que va sobre la imagen de cabecera esta a la vista desde el principio y
+    // pegado al borde inferior, donde el margen de arriba no lo dejaria entrar
+    // nunca: se descubre sin mas en cuanto hay tipografia.
+    els.forEach(el => {
+      if (el.closest(".hero-img")) FUENTES_LISTAS.then(() => el.classList.add("in"));
+      else (el.classList.contains("pal") ? ioPal : io).observe(el);
+    });
     return () => { io.disconnect(); ioPal.disconnect(); };
   }, [dep]);
 }
