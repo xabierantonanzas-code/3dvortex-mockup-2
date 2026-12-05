@@ -342,7 +342,7 @@
   /* Titulares: cada palabra sube desde detras de su mascara, una tras otra. */
   .pal.reveal{opacity:1; transform:none}
   .pal .w{display:inline-block; overflow:hidden; vertical-align:top; padding:0 .07em .16em 0; margin:0 -.07em -.16em 0}
-  .pal .wi{display:inline-block; transform:translateY(108%); transition:transform 1.25s cubic-bezier(.33,.9,.3,1); transition-delay:calc(var(--i,0) * 55ms)}
+  .pal .wi{display:inline-block; transform:translateY(108%); transition:transform 1.2s cubic-bezier(.33,.9,.3,1); transition-delay:calc(var(--l,0) * 130ms)}
   .pal.in .wi{transform:none}
   .pal .nb{white-space:nowrap}
   /* Fotos del portfolio: se descubren de arriba abajo mientras se asientan. */
@@ -378,8 +378,8 @@
   .hero-img .hero-titulo .l1, .hero-img .hero-titulo .l2{display:block}
   .hero-img .hero-titulo .l1{font-weight:300}
   .hero-img .hero-titulo .l2{font-family:var(--font-display); font-weight:400}
-  .hero-img .hero-titulo .wi{transition-duration:1.4s; transition-delay:calc(.45s + var(--i,0) * 90ms)}
-  .hero-img .hero-titulo .l2 .wi{transition-delay:calc(.65s + var(--i,0) * 90ms)}
+  .hero-img .hero-titulo .wi{transition-duration:1.4s; transition-delay:calc(.45s + var(--l,0) * 130ms)}
+  .hero-img .hero-titulo .l2 .wi{transition-delay:calc(.62s + var(--l,0) * 130ms)}
   .hero-img .pie{left:auto; right:max(48px, calc((100vw - 1400px) / 2 + 48px)); bottom:clamp(40px,5.8vw,80px); text-align:right}
   @media(max-width:720px){
     .hero-img{height:calc(100svh - 85px)}

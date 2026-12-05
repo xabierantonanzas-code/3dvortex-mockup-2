@@ -2100,6 +2100,26 @@ function Pic(props) {
 // Se trocea al pintar, dentro de React, para que el cambio de idioma no se
 // encuentre con un DOM que no reconoce.
 function TW({ tag, cls, partes }) {
+  // En que linea cae cada palabra solo se sabe una vez maquetado: se mide y se
+  // apunta en --l, que es lo que usa el CSS para el retardo. Se repite si
+  // cambia el ancho o cuando terminan de llegar las tipografias.
+  const caja = useRef(null);
+  useEffect(() => {
+    const mide = () => {
+      const el = caja.current;
+      if (!el) return;
+      let linea = -1, y = null;
+      el.querySelectorAll('.w').forEach(w => {
+        const t = w.getBoundingClientRect().top;
+        if (y === null || Math.abs(t - y) > 6) { linea++; y = t; }
+        if (w.firstChild && w.firstChild.style) w.firstChild.style.setProperty('--l', linea);
+      });
+    };
+    mide();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mide);
+    window.addEventListener('resize', mide);
+    return () => window.removeEventListener('resize', mide);
+  });
   // Primero una lista plana de palabras y espacios; luego, lo que va pegado
   // sin espacio aunque venga de partes distintas («intentional» + «.») se
   // agrupa para que el salto de linea no pueda caer en medio.
@@ -2128,6 +2148,7 @@ function TW({ tag, cls, partes }) {
   fichas.forEach((f, k) => { if (f) grupo.push(f); else { cierra(k); hijos.push(' '); } });
   cierra('fin');
   return /*#__PURE__*/React.createElement(tag || "h2", {
+    ref: caja,
     className: (cls ? cls + ' ' : '') + "pal reveal"
   }, hijos);
 }
