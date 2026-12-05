@@ -2198,6 +2198,35 @@ function useParalaje(ref, factor) {
   }, []);
 }
 
+// Cada foto del portfolio se desliza un poco dentro de su marco segun por donde
+// va en la pantalla: --par vale -1 cuando asoma por abajo y 1 cuando se va
+// por arriba. El CSS lo convierte en un desplazamiento de unos pocos puntos.
+function useParalajeFotos(dep) {
+  useEffect(() => {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const pinta = () => {
+      raf = 0;
+      const alto = window.innerHeight;
+      document.querySelectorAll('.kgrid .kcel .shot').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > alto + 80) return;
+        const v = ((r.top + r.height / 2) - alto / 2) / (alto / 2 + r.height / 2);
+        el.style.setProperty('--par', Math.max(-1, Math.min(1, -v)).toFixed(3));
+      });
+    };
+    const alMover = () => { if (!raf) raf = requestAnimationFrame(pinta); };
+    pinta();
+    window.addEventListener('scroll', alMover, { passive: true });
+    window.addEventListener('resize', alMover);
+    return () => {
+      window.removeEventListener('scroll', alMover);
+      window.removeEventListener('resize', alMover);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [dep]);
+}
+
 // ========== HOOKS ==========
 function useReveal(dep) {
   useEffect(() => {
@@ -2573,6 +2602,7 @@ function HomeGallery() {
     return out;
   }, [list]);
   useReveal(filter);
+  useParalajeFotos(filter);
   const countOf = k => k === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.service === k).length;
   return /*#__PURE__*/React.createElement("section", {
     className: "cluster",

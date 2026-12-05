@@ -387,6 +387,20 @@
     .hero-img .pie{right:auto; left:20px; bottom:22px; text-align:left}
   }
 
+  /* ===== Portfolio: deslizamiento al hacer scroll y foco al pasar el raton ===== */
+  /* El <picture> lleva el deslizamiento; el <img> de dentro, la entrada y el zoom.
+     Asi ninguno pisa al otro. Va ampliado un 9 % para que al moverse no asome el fondo. */
+  .cluster .kgrid .shot > picture{display:block; width:100%; height:100%; transform:translateY(calc(var(--par,0) * 3.6%)) scale(1.09); will-change:transform}
+  .cluster .kcel{transition:opacity .55s ease}
+  @media(hover:hover) and (pointer:fine){
+    .cluster .kgrid:has(.kcel:hover) .kcel:not(:hover){opacity:.1}
+    .cluster .kcel.reveal.in .shot:hover > picture > img{transform:scale(1.07); transition:transform 1.5s cubic-bezier(.19,1,.22,1)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .cluster .kgrid .shot > picture{transform:none !important}
+    .cluster .kcel.reveal.in .shot:hover > picture > img{transform:none !important}
+  }
+
   /* Aspect ratio helpers */
   .ar-32{aspect-ratio:3/2}
   .ar-43{aspect-ratio:4/3}
