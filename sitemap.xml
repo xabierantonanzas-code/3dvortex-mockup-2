@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://3dvortex.ch/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/datenschutz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/protezione-dati"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/impressum</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/legal"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/impressum"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/note-legali"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/legal"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/tour</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/tour"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/tour"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/tour"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/tour"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/altstetten-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/altstetten-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/arento-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/arento-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/casa-lele-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/casa-lele-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/casa-lele-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/casa-lele-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/graffio-360</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-360"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/graffio-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/graffio-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/hagenholz-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/hagenholz-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/islas-360</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/islas-360"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/islas-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/islas-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/jaso-sports-hall-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/jaso-sports-hall-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/kindergarten-kreuzgut-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/kindergarten-kreuzgut-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/schtubu-exterior-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-exterior-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/schtubu-living-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-living-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/schtubu-stairwell-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-stairwell-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/de/work/viseu-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/viseu-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/note-legali</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/legal"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/impressum"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/note-legali"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/legal"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/protezione-dati</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/protezione-dati"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/tour</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/tour"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/tour"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/tour"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/tour"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/altstetten-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/altstetten-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/arento-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/arento-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/casa-lele-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/casa-lele-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/casa-lele-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/casa-lele-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/graffio-360</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-360"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/graffio-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/graffio-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/hagenholz-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/hagenholz-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/islas-360</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/islas-360"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/islas-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/islas-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/jaso-sports-hall-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/jaso-sports-hall-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/kindergarten-kreuzgut-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/kindergarten-kreuzgut-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/schtubu-exterior-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-exterior-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/schtubu-living-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-living-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/schtubu-stairwell-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-stairwell-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/it/work/viseu-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/viseu-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/legal</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/legal"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/impressum"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/note-legali"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/legal"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/protezione-dati"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/tour</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/tour"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/tour"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/tour"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/tour"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/altstetten-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/altstetten-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/altstetten-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/arento-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/arento-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/arento-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/casa-lele-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/casa-lele-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/casa-lele-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/casa-lele-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/casa-lele-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/casa-lele-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/graffio-360</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-360"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-360"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/graffio-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/graffio-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/graffio-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/graffio-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/hagenholz-print</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/hagenholz-print"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/hagenholz-print"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/islas-360</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/islas-360"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/islas-360"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/islas-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/islas-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/islas-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/jaso-sports-hall-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/jaso-sports-hall-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/jaso-sports-hall-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/kindergarten-kreuzgut-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/kindergarten-kreuzgut-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/kindergarten-kreuzgut-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/schtubu-exterior-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-exterior-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-exterior-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/schtubu-living-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-living-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-living-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/schtubu-stairwell-ai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/schtubu-stairwell-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/schtubu-stairwell-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3dvortex.ch/work/viseu-viz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3dvortex.ch/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3dvortex.ch/de/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3dvortex.ch/it/work/viseu-viz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3dvortex.ch/work/viseu-viz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
