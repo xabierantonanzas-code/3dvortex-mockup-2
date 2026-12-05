@@ -59,14 +59,17 @@ h = h.replace(ancla, '''  /* ===== Portfolio: deslizamiento al hacer scroll y fo
   /* El <picture> lleva el deslizamiento; el <img> de dentro, la entrada y el zoom.
      Asi ninguno pisa al otro. Va ampliado un 9 % para que al moverse no asome el fondo. */
   .cluster .kgrid .shot > picture{display:block; width:100%; height:100%; transform:translateY(calc(var(--par,0) * 3.6%)) scale(1.09); will-change:transform}
-  .cluster .kcel{transition:opacity .55s ease}
-  @media(hover:hover) and (pointer:fine){
+  .cluster .kcel{transition:opacity .8s cubic-bezier(.4,0,.2,1)}
+  /* Al pasar el raton: la foto se acerca despacio y las demas se apagan. La
+     vuelta usa la misma curva, mas larga, para que no haya tiron al salir. */
+  .cluster .kcel.reveal.in .shot > picture > img:not([style*="2.6"]){transition:transform 2.2s cubic-bezier(.25,.6,.3,1)}
+  .cluster .kcel.reveal.in:hover .shot > picture > img:not([style*="2.6"]){transform:scale(1.085) !important; transition:transform 1.8s cubic-bezier(.25,.6,.3,1)}
+  @media(hover:hover){
     .cluster .kgrid:has(.kcel:hover) .kcel:not(:hover){opacity:.1}
-    .cluster .kcel.reveal.in .shot:hover > picture > img{transform:scale(1.07); transition:transform 1.5s cubic-bezier(.19,1,.22,1)}
   }
   @media(prefers-reduced-motion:reduce){
     .cluster .kgrid .shot > picture{transform:none !important}
-    .cluster .kcel.reveal.in .shot:hover > picture > img{transform:none !important}
+    .cluster .kcel.reveal.in:hover .shot > picture > img:not([style*="2.6"]){transform:none !important}
   }
 
 ''' + ancla)

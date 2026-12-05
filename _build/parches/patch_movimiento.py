@@ -171,8 +171,9 @@ h = h.replace(ancla, '''  /* ===== MOVIMIENTO (ref. kononenkogroup.com), 05-12-2
   .cluster .kcel.reveal{opacity:1; transform:none}
   .cluster .kcel.reveal .shot{clip-path:inset(0 0 100% 0); transition:clip-path 1.35s cubic-bezier(.19,1,.22,1)}
   .cluster .kcel.reveal.in .shot{clip-path:inset(0 0 0 0)}
-  .cluster .kcel.reveal .shot > picture > img, .cluster .kcel.reveal .shot > img{transform:scale(1.16)}
-  .cluster .kcel.reveal.in .shot > picture > img, .cluster .kcel.reveal.in .shot > img{transform:none; transition:transform 1.9s cubic-bezier(.19,1,.22,1)}
+  /* !important: la tarjeta pone transform en el propio <img> (style), y sin esto gana. Las de zoom fijo (2.6) se dejan. */
+  .cluster .kcel.reveal .shot > picture > img:not([style*="2.6"]){transform:scale(1.16) !important}
+  .cluster .kcel.reveal.in .shot > picture > img:not([style*="2.6"]){transform:none !important; transition:transform 1.9s cubic-bezier(.19,1,.22,1)}
   .cluster .kcel.reveal .kpie{opacity:0; transform:translateY(8px); transition:opacity .9s .55s, transform .9s .55s cubic-bezier(.19,1,.22,1)}
   .cluster .kcel.reveal.in .kpie{opacity:1; transform:none}
   /* El resto de bloques: el mismo gesto, mas largo y con mas recorrido. */
