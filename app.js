@@ -2107,6 +2107,11 @@ const FUENTES_LISTAS = (() => {
     return Promise.race([pide, new Promise(r => setTimeout(r, 3000))]).catch(() => {});
   } catch (e) { return Promise.resolve(); }
 })();
+let FUENTES_YA = false;
+FUENTES_LISTAS.then(() => { FUENTES_YA = true; });
+// Marca para el CSS: sin ella (pagina servida, script aun sin arrancar) las
+// lineas de los titulares se comportan como texto corrido.
+try { document.documentElement.classList.add('js'); } catch (e) {}
 
 // ========== MOVIMIENTO (ref. kononenkogroup.com) ==========
 // Titular que entra palabra a palabra desde detras de una mascara. `partes`
@@ -2114,57 +2119,113 @@ const FUENTES_LISTAS = (() => {
 // Se trocea al pintar, dentro de React, para que el cambio de idioma no se
 // encuentre con un DOM que no reconoce.
 function TW({ tag, cls, partes }) {
-  // En que linea cae cada palabra solo se sabe una vez maquetado: se mide y se
-  // apunta en --l, que es lo que usa el CSS para el retardo. Se repite si
-  // cambia el ancho o cuando terminan de llegar las tipografias.
+  // Los saltos de linea los decide la pagina, no el navegador: se miden las
+  // palabras con la tipografia ya cargada, se reparten en lineas y cada linea
+  // se pinta como un bloque que no puede partirse. Hasta entonces el titular
+  // no se ve. Asi lo que aparece es, desde el primer fotograma, lo definitivo.
   const caja = useRef(null);
-  useEffect(() => {
-    const mide = () => {
-      const el = caja.current;
-      if (!el) return;
-      let linea = -1, y = null;
-      el.querySelectorAll('.w').forEach(w => {
-        const t = w.getBoundingClientRect().top;
-        if (y === null || Math.abs(t - y) > 6) { linea++; y = t; }
-        if (w.firstChild && w.firstChild.style) w.firstChild.style.setProperty('--l', linea);
-      });
-    };
-    mide();
-    FUENTES_LISTAS.then(mide);
-    window.addEventListener('resize', mide);
-    return () => window.removeEventListener('resize', mide);
-  });
-  // Primero una lista plana de palabras y espacios; luego, lo que va pegado
-  // sin espacio aunque venga de partes distintas («intentional» + «.») se
-  // agrupa para que el salto de linea no pueda caer en medio.
-  const fichas = [];
+  const [reparto, setReparto] = useState(null);
+  // Palabras y espacios; lo que va pegado sin espacio aunque venga de partes
+  // distintas («intentional» + «.») forma una unidad que no se separa.
+  const unidades = [];
+  let g = [];
   partes.forEach(p => {
     const et = Array.isArray(p) ? p[0] : null;
     String(Array.isArray(p) ? p[1] : p).split(/(\s+)/).forEach(w => {
       if (w === '') return;
-      fichas.push(/^\s+$/.test(w) ? null : { w, et });
+      if (/^\s+$/.test(w)) { if (g.length) { unidades.push(g); g = []; } }
+      else g.push({ w, et });
     });
   });
-  let i = 0;
-  const palabra = (f, k) => {
-    const caja = /*#__PURE__*/React.createElement("span", { className: "w", key: k },
-      /*#__PURE__*/React.createElement("span", { className: "wi", style: { "--i": i++ } }, f.w));
-    return f.et ? /*#__PURE__*/React.createElement(f.et, { key: k }, caja) : caja;
+  if (g.length) unidades.push(g);
+  const clave = unidades.map(u => u.map(f => (f.et || '') + ':' + f.w).join('')).join(' ');
+  const equilibra = (tag || 'h2') !== 'p';
+  React.useLayoutEffect(() => {
+    let vivo = true, raf = 0;
+    const reparte = () => {
+      const el = caja.current;
+      if (!vivo || !el) return;
+      const W = el.clientWidth;
+      if (!(W > 0)) return;
+      // Regla de medir: fuera del flujo, invisible, y se quita al momento.
+      const m = document.createElement('span');
+      m.setAttribute('aria-hidden', 'true');
+      m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;pointer-events:none';
+      const cajas = unidades.map(u => {
+        const c = document.createElement('span');
+        c.style.display = 'inline-block';
+        u.forEach(f => {
+          const n = f.et ? document.createElement(f.et) : document.createTextNode(f.w);
+          if (f.et) n.textContent = f.w;
+          c.appendChild(n);
+        });
+        m.appendChild(c);
+        return c;
+      });
+      const hueco = document.createElement('span');
+      hueco.style.cssText = 'display:inline-block;white-space:pre';
+      hueco.textContent = ' ';
+      m.appendChild(hueco);
+      el.appendChild(m);
+      const a = cajas.map(c => c.getBoundingClientRect().width);
+      const e = hueco.getBoundingClientRect().width;
+      el.removeChild(m);
+      const parte = w => {
+        const L = [[]];
+        let x = 0;
+        a.forEach((v, i) => {
+          const fila = L[L.length - 1];
+          const nx = fila.length ? x + e + v : v;
+          if (fila.length && nx > w + .5) { L.push([i]); x = v; }
+          else { fila.push(i); x = nx; }
+        });
+        return L;
+      };
+      let L = parte(W);
+      // Titulares de pocas lineas: mismas lineas, pero de largo parecido.
+      if (equilibra && L.length > 1 && L.length <= 4) {
+        let lo = Math.max.apply(null, a), hi = W;
+        for (let k = 0; k < 18 && hi - lo > .5; k++) {
+          const mid = (lo + hi) / 2;
+          if (parte(mid).length <= L.length) hi = mid; else lo = mid;
+        }
+        L = parte(hi);
+      }
+      const firma = clave + '|' + JSON.stringify(L);
+      setReparto(r => (r && r.firma === firma) ? r : { clave, firma, L });
+    };
+    const pronto = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(reparte); };
+    if (FUENTES_YA) reparte(); else FUENTES_LISTAS.then(reparte);
+    window.addEventListener('resize', pronto);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', pronto);
+    return () => {
+      vivo = false; cancelAnimationFrame(raf);
+      window.removeEventListener('resize', pronto);
+      if (document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', pronto);
+    };
+  }, [clave]);
+  const unidad = (u, k) => u.map((f, j) => f.et
+    ? /*#__PURE__*/React.createElement(f.et, { key: k + '-' + j }, f.w)
+    : /*#__PURE__*/React.createElement(React.Fragment, { key: k + '-' + j }, f.w));
+  const seguido = idx => {
+    const out = [];
+    idx.forEach((i, n) => { if (n) out.push(' '); out.push(unidad(unidades[i], i)); });
+    return out;
   };
+  const listo = reparto && reparto.clave === clave;
+  const clase = (cls ? cls + ' ' : '') + "pal reveal";
+  if (!listo) {
+    return /*#__PURE__*/React.createElement(tag || "h2", {
+      ref: caja, className: clase, style: { visibility: 'hidden' }
+    }, seguido(unidades.map((u, i) => i)));
+  }
   const hijos = [];
-  let grupo = [];
-  const cierra = k => {
-    if (!grupo.length) return;
-    hijos.push(grupo.length === 1 ? palabra(grupo[0], 'g' + k)
-      : /*#__PURE__*/React.createElement("span", { className: "nb", key: 'g' + k }, grupo.map((f, j) => palabra(f, j))));
-    grupo = [];
-  };
-  fichas.forEach((f, k) => { if (f) grupo.push(f); else { cierra(k); hijos.push(' '); } });
-  cierra('fin');
-  return /*#__PURE__*/React.createElement(tag || "h2", {
-    ref: caja,
-    className: (cls ? cls + ' ' : '') + "pal reveal"
-  }, hijos);
+  reparto.L.forEach((fila, n) => {
+    if (n) hijos.push(' ');
+    hijos.push(/*#__PURE__*/React.createElement("span", { className: "ln", key: 'l' + n },
+      /*#__PURE__*/React.createElement("span", { className: "li", style: { "--l": n } }, seguido(fila))));
+  });
+  return /*#__PURE__*/React.createElement(tag || "h2", { ref: caja, className: clase }, hijos);
 }
 
 // Scroll con inercia: la rueda fija un destino y la pagina lo alcanza poco a
@@ -2266,10 +2327,18 @@ function useParalajeFotos(dep) {
 function useReveal(dep) {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal:not(.in)");
+    const descubre = el => {
+      if (!el.isConnected) return;
+      if (el.classList.contains("pal")) {
+        if (!el.querySelector(".ln")) { requestAnimationFrame(() => descubre(el)); return; }
+        void el.offsetHeight;   // que el estado de partida quede pintado antes de moverlo
+      }
+      el.classList.add("in");
+    };
     const alVer = io => entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {
-          e.target.classList.add("in");
+          descubre(e.target);
           io.unobserve(e.target);
         }
       });
@@ -2288,7 +2357,7 @@ function useReveal(dep) {
     // pegado al borde inferior, donde el margen de arriba no lo dejaria entrar
     // nunca: se descubre sin mas en cuanto hay tipografia.
     els.forEach(el => {
-      if (el.closest(".hero-img, .phero")) FUENTES_LISTAS.then(() => el.classList.add("in"));
+      if (el.closest(".hero-img, .phero")) FUENTES_LISTAS.then(() => descubre(el));
       else (el.classList.contains("pal") ? ioPal : io).observe(el);
     });
     return () => { io.disconnect(); ioPal.disconnect(); };

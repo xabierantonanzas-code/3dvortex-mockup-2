@@ -184,9 +184,9 @@
   }
   .shot:hover::after, .shot.cover::after{opacity:1}
   .shot img{width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1), filter .4s}
-  .shot:hover img{transform:scale(1.025)}
+  .shot:hover img{transform:scale(1.015)}
   .shot img[style*="scale(2.6)"]{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-  .shot:hover img[style*="scale(2.6)"]{transform:scale(2.72) !important}
+  .shot:hover img[style*="scale(2.6)"]{transform:scale(2.65) !important}
   .shot .cap{
     position:absolute; left:24px; bottom:24px; z-index:2;
     display:flex; align-items:center; gap:12px;
@@ -344,16 +344,18 @@
   /* ===== MOVIMIENTO (ref. kononenkogroup.com), 05-12-2026 ===== */
   /* Titulares: cada palabra sube desde detras de su mascara, una tras otra. */
   .pal.reveal{opacity:1; transform:none}
-  .pal .w{display:inline-block; overflow:hidden; vertical-align:top; padding:0 .07em .16em 0; margin:0 -.07em -.16em 0}
-  .pal .wi{display:inline-block; transform:translateY(125%); transition:transform 1.2s cubic-bezier(.33,.9,.3,1); transition-delay:calc(var(--l,0) * 130ms)}
-  .pal.in .wi{transform:none}
-  .pal .nb{white-space:nowrap}
+  /* Lineas fijas: las reparte la pagina (TW) y ninguna puede partirse. */
+  .pal{text-wrap:wrap !important}
+  .pal .ln{display:block; overflow:hidden; white-space:nowrap; padding:0 .07em .16em 0; margin:0 -.07em -.16em 0}
+  .pal .li{display:block; transform:translateY(118%); transition:transform 1.2s cubic-bezier(.33,.9,.3,1); transition-delay:calc(var(--l,0) * 130ms)}
+  .pal.in .li{transform:none}
+  html:not(.js) .pal .ln, html:not(.js) .pal .li{display:inline; white-space:normal; padding:0; margin:0}
   /* Fotos del portfolio: se descubren de arriba abajo mientras se asientan. */
   .cluster .kcel.reveal{opacity:1; transform:none}
   .cluster .kcel.reveal .shot{clip-path:inset(0 0 100% 0); transition:clip-path 1.35s cubic-bezier(.19,1,.22,1)}
   .cluster .kcel.reveal.in .shot{clip-path:inset(0 0 0 0)}
   /* !important: la tarjeta pone transform en el propio <img> (style), y sin esto gana. Las de zoom fijo (2.6) se dejan. */
-  .cluster .kcel.reveal .shot > picture > img:not([style*="2.6"]){transform:scale(1.16) !important}
+  .cluster .kcel.reveal .shot > picture > img:not([style*="2.6"]){transform:scale(1.06) !important}
   .cluster .kcel.reveal.in .shot > picture > img:not([style*="2.6"]){transform:none !important; transition:transform 1.9s cubic-bezier(.19,1,.22,1)}
   .cluster .kcel.reveal .kpie{opacity:0; transform:translateY(8px); transition:opacity .9s .55s, transform .9s .55s cubic-bezier(.19,1,.22,1)}
   .cluster .kcel.reveal.in .kpie{opacity:1; transform:none}
@@ -364,11 +366,11 @@
   .hero-img img{animation:heroAparece 1.6s cubic-bezier(.19,1,.22,1) both, heroZoom 20s cubic-bezier(.25,.6,.3,1) both}
   /* Mini zoom: la foto se acerca muy despacio durante veinte segundos y se queda. */
   @keyframes heroAparece{from{opacity:0} to{opacity:1}}
-  @keyframes heroZoom{from{transform:scale(1)} to{transform:scale(1.09)}}
+  @keyframes heroZoom{from{transform:scale(1)} to{transform:scale(1.04)}}
   .hero-img .pie{animation:heroPie 1.2s 1s both}
   @keyframes heroPie{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
   @media(prefers-reduced-motion:reduce){
-    .pal .wi, .reveal{transform:none !important; transition:none !important}
+    .pal .li, .reveal{transform:none !important; transition:none !important}
     .cluster .kcel.reveal .shot{clip-path:none !important}
     .cluster .kcel.reveal .shot img{transform:none !important}
     .cluster .kcel.reveal .kpie{opacity:1 !important; transform:none !important}
@@ -382,8 +384,8 @@
   .hero-img .hero-titulo .l1, .hero-img .hero-titulo .l2{display:block}
   .hero-img .hero-titulo .l1{font-weight:300}
   .hero-img .hero-titulo .l2{font-family:var(--font-display); font-weight:400}
-  .hero-img .hero-titulo .wi{transition-duration:1.4s; transition-delay:calc(.45s + var(--l,0) * 130ms)}
-  .hero-img .hero-titulo .l2 .wi{transition-delay:calc(.62s + var(--l,0) * 130ms)}
+  .hero-img .hero-titulo .li{transition-duration:1.4s; transition-delay:calc(.45s + var(--l,0) * 130ms)}
+  .hero-img .hero-titulo .l2 .li{transition-delay:calc(.62s + var(--l,0) * 130ms)}
   .hero-img .pie{left:auto; right:max(48px, calc((100vw - 1400px) / 2 + 48px)); bottom:clamp(30px,3.2vw,44px); text-align:right}
   @media(max-width:720px){
     .hero-img{height:calc(100svh - 85px)}
@@ -399,7 +401,7 @@
   /* Al pasar el raton: la foto se acerca despacio y las demas se apagan. La
      vuelta usa la misma curva, mas larga, para que no haya tiron al salir. */
   .cluster .kcel.reveal.in .shot > picture > img:not([style*="2.6"]){transition:transform 2.2s cubic-bezier(.25,.6,.3,1)}
-  .cluster .kcel.reveal.in:hover .shot > picture > img:not([style*="2.6"]){transform:scale(1.085) !important; transition:transform 1.8s cubic-bezier(.25,.6,.3,1)}
+  .cluster .kcel.reveal.in:hover .shot > picture > img:not([style*="2.6"]){transform:scale(1.03) !important; transition:transform 2.2s cubic-bezier(.25,.6,.3,1)}
   @media(hover:hover){
     .cluster .kgrid:has(.kcel:hover) .kcel:not(:hover){opacity:.1}
   }
