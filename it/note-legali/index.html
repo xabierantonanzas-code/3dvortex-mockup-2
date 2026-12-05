@@ -286,6 +286,76 @@
     .cluster .cols .col{display:contents}
   }
 
+  /* ===== Portfolio escalonado sobre 12 columnas (ref. kononenkogroup.com/work) ===== */
+  .cluster .kgrid{margin-top:56px}
+  .cluster .kfila{display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:24px; align-items:start; margin-bottom:clamp(90px,12.5vw,200px)}
+  .cluster .kfila:last-child{margin-bottom:0}
+  .cluster .kcel{margin-top:var(--baja,0px); min-width:0}
+  .cluster .kgrid .shot .cap, .cluster .kgrid .shot::after{display:none}
+  .cluster .kpie{display:flex; justify-content:space-between; align-items:baseline; gap:18px; margin-top:14px; color:var(--ink); text-decoration:none}
+  .cluster .kpie .kt{font-size:14px; line-height:1.3}
+  .cluster .kpie .kc{font-family:var(--font-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); text-align:right; white-space:nowrap}
+  .cluster .kpie:hover .kt{text-decoration:underline; text-underline-offset:3px}
+  @media(max-width:900px){
+    .cluster .kfila{column-gap:16px; margin-bottom:64px}
+    .cluster .kpie .kc{white-space:normal}
+  }
+  @media(max-width:720px){
+    .cluster .kgrid{margin-top:8px}
+    .cluster .kfila{display:block; margin-bottom:0}
+    .cluster .kcel{margin:0 0 48px}
+    .cluster .kcel .shot{aspect-ratio:4/3}
+  }
+
+  /* ===== MOVIMIENTO (ref. kononenkogroup.com), 05-12-2026 ===== */
+  /* Titulares: cada palabra sube desde detras de su mascara, una tras otra. */
+  .pal.reveal{opacity:1; transform:none}
+  .pal .w{display:inline-block; overflow:hidden; vertical-align:top; padding:0 .07em .16em 0; margin:0 -.07em -.16em 0}
+  .pal .wi{display:inline-block; transform:translateY(112%); transition:transform 1.15s cubic-bezier(.19,1,.22,1); transition-delay:calc(var(--i,0) * 38ms); will-change:transform}
+  .pal.in .wi{transform:none}
+  .pal .nb{white-space:nowrap}
+  /* Fotos del portfolio: se descubren de arriba abajo mientras se asientan. */
+  .cluster .kcel.reveal{opacity:1; transform:none}
+  .cluster .kcel.reveal .shot{clip-path:inset(0 0 100% 0); transition:clip-path 1.35s cubic-bezier(.19,1,.22,1)}
+  .cluster .kcel.reveal.in .shot{clip-path:inset(0 0 0 0)}
+  .cluster .kcel.reveal .shot > picture > img, .cluster .kcel.reveal .shot > img{transform:scale(1.16)}
+  .cluster .kcel.reveal.in .shot > picture > img, .cluster .kcel.reveal.in .shot > img{transform:none; transition:transform 1.9s cubic-bezier(.19,1,.22,1)}
+  .cluster .kcel.reveal .kpie{opacity:0; transform:translateY(8px); transition:opacity .9s .55s, transform .9s .55s cubic-bezier(.19,1,.22,1)}
+  .cluster .kcel.reveal.in .kpie{opacity:1; transform:none}
+  /* El resto de bloques: el mismo gesto, mas largo y con mas recorrido. */
+  .reveal{transform:translateY(34px); transition:opacity 1.2s cubic-bezier(.19,1,.22,1), transform 1.2s cubic-bezier(.19,1,.22,1)}
+  /* Cabecera: aparece, hace un mini zoom y baja mas despacio que la pagina. */
+  .hero-img picture{transform:translateY(var(--py,0px)); will-change:transform}
+  .hero-img img{animation:heroAparece 1.6s cubic-bezier(.19,1,.22,1) both, heroZoom 20s cubic-bezier(.25,.6,.3,1) both}
+  /* Mini zoom: la foto se acerca muy despacio durante veinte segundos y se queda. */
+  @keyframes heroAparece{from{opacity:0} to{opacity:1}}
+  @keyframes heroZoom{from{transform:scale(1)} to{transform:scale(1.09)}}
+  .hero-img .pie{animation:heroPie 1.2s 1s both}
+  @keyframes heroPie{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    .pal .wi, .reveal{transform:none !important; transition:none !important}
+    .cluster .kcel.reveal .shot{clip-path:none !important}
+    .cluster .kcel.reveal .shot img{transform:none !important}
+    .cluster .kcel.reveal .kpie{opacity:1 !important; transform:none !important}
+    .hero-img img, .hero-img .pie{animation:none !important; transform:none !important}
+  }
+
+  /* ===== Cabecera a pantalla completa con el nombre encima, 05-12-2026 ===== */
+  .hero-img{height:calc(100vh - 85px); height:calc(100svh - 85px); min-height:420px}
+  .hero-img::after{height:52%; background:linear-gradient(0deg, rgba(8,18,30,.62), rgba(8,18,30,.18) 55%, rgba(8,18,30,0))}
+  .hero-img .hero-titulo{position:absolute; z-index:1; left:max(48px, calc((100vw - 1400px) / 2 + 48px)); right:48px; bottom:clamp(34px,5.4vw,72px); color:#fff; line-height:.98; letter-spacing:-.02em; font-size:clamp(40px,6.3vw,96px)}
+  .hero-img .hero-titulo .l1, .hero-img .hero-titulo .l2{display:block}
+  .hero-img .hero-titulo .l1{font-weight:300}
+  .hero-img .hero-titulo .l2{font-family:var(--font-display); font-weight:400}
+  .hero-img .hero-titulo .wi{transition-duration:1.4s; transition-delay:calc(.45s + var(--i,0) * 90ms)}
+  .hero-img .hero-titulo .l2 .wi{transition-delay:calc(.65s + var(--i,0) * 90ms)}
+  .hero-img .pie{left:auto; right:max(48px, calc((100vw - 1400px) / 2 + 48px)); bottom:clamp(40px,5.8vw,80px); text-align:right}
+  @media(max-width:720px){
+    .hero-img{height:calc(100svh - 85px)}
+    .hero-img .hero-titulo{left:20px; right:20px; bottom:58px; font-size:clamp(34px,10.5vw,54px)}
+    .hero-img .pie{right:auto; left:20px; bottom:22px; text-align:left}
+  }
+
   /* Aspect ratio helpers */
   .ar-32{aspect-ratio:3/2}
   .ar-43{aspect-ratio:4/3}

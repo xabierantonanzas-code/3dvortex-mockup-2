@@ -1302,6 +1302,7 @@ const HEADLINES = {
 // que t() la vea desde cualquier componente.
 const DE = {
   // carrusel solo con servicios reales, 05-12-2026
+  "Architectural Visualization": "Architekturvisualisierung",
   "Competition Visualization": "Wettbewerbs-Visualisierung",
   "Real Estate Visualization": "Immobilien-Visualisierung",
   "‹ Back": "‹ Zurück",
@@ -1617,6 +1618,7 @@ const DE = {
 // Italiano, 05-12-2026. Mismas claves que DE, en el mismo orden: si se anade
 // un texto a uno hay que anadirlo al otro.
 const IT = {
+  "Architectural Visualization": "Visualizzazione architettonica",
   "Competition Visualization": "Visualizzazione per concorso",
   "Real Estate Visualization": "Visualizzazione immobiliare",
   "‹ Back": "‹ Indietro",
@@ -2092,6 +2094,110 @@ function Pic(props) {
     /*#__PURE__*/React.createElement("img", resto));
 }
 
+// ========== MOVIMIENTO (ref. kononenkogroup.com) ==========
+// Titular que entra palabra a palabra desde detras de una mascara. `partes`
+// es una lista de textos; un par ["em", texto] lo envuelve en esa etiqueta.
+// Se trocea al pintar, dentro de React, para que el cambio de idioma no se
+// encuentre con un DOM que no reconoce.
+function TW({ tag, cls, partes }) {
+  // Primero una lista plana de palabras y espacios; luego, lo que va pegado
+  // sin espacio aunque venga de partes distintas («intentional» + «.») se
+  // agrupa para que el salto de linea no pueda caer en medio.
+  const fichas = [];
+  partes.forEach(p => {
+    const et = Array.isArray(p) ? p[0] : null;
+    String(Array.isArray(p) ? p[1] : p).split(/(\s+)/).forEach(w => {
+      if (w === '') return;
+      fichas.push(/^\s+$/.test(w) ? null : { w, et });
+    });
+  });
+  let i = 0;
+  const palabra = (f, k) => {
+    const caja = /*#__PURE__*/React.createElement("span", { className: "w", key: k },
+      /*#__PURE__*/React.createElement("span", { className: "wi", style: { "--i": i++ } }, f.w));
+    return f.et ? /*#__PURE__*/React.createElement(f.et, { key: k }, caja) : caja;
+  };
+  const hijos = [];
+  let grupo = [];
+  const cierra = k => {
+    if (!grupo.length) return;
+    hijos.push(grupo.length === 1 ? palabra(grupo[0], 'g' + k)
+      : /*#__PURE__*/React.createElement("span", { className: "nb", key: 'g' + k }, grupo.map((f, j) => palabra(f, j))));
+    grupo = [];
+  };
+  fichas.forEach((f, k) => { if (f) grupo.push(f); else { cierra(k); hijos.push(' '); } });
+  cierra('fin');
+  return /*#__PURE__*/React.createElement(tag || "h2", {
+    className: (cls ? cls + ' ' : '') + "pal reveal"
+  }, hijos);
+}
+
+// Scroll con inercia: la rueda fija un destino y la pagina lo alcanza poco a
+// poco. Solo con puntero fino; se aparta si hay un visor abierto, si el raton
+// esta sobre algo con scroll propio o si otro codigo mueve la pagina.
+function useScrollSuave() {
+  useEffect(() => {
+    const mm = q => window.matchMedia && matchMedia(q).matches;
+    if (!mm('(hover: hover) and (pointer: fine)') || mm('(prefers-reduced-motion: reduce)')) return;
+    let destino = 0, actual = 0, ultimo = 0, raf = 0, activo = false;
+    const tope = () => document.documentElement.scrollHeight - window.innerHeight;
+    const conScrollPropio = el => {
+      if (document.body.style.overflow === 'hidden') return true;
+      for (let n = el; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) {
+        if (n.classList.contains('pano-ov') || n.classList.contains('pnlm-container')) return true;
+        const o = getComputedStyle(n).overflowY;
+        if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 1) return true;
+      }
+      return false;
+    };
+    const parar = () => { if (activo) { cancelAnimationFrame(raf); activo = false; } };
+    const paso = () => {
+      // Alguien mas ha movido la pagina (un enlace, el teclado, la barra): se cede.
+      if (Math.abs(window.scrollY - ultimo) > 3) { activo = false; return; }
+      actual += (destino - actual) * 0.1;
+      if (Math.abs(destino - actual) < 0.5) actual = destino;
+      window.scrollTo(0, actual);
+      ultimo = window.scrollY;
+      if (actual === destino) { activo = false; return; }
+      raf = requestAnimationFrame(paso);
+    };
+    const rueda = e => {
+      if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || conScrollPropio(e.target)) return;
+      e.preventDefault();
+      if (!activo) actual = destino = ultimo = window.scrollY;
+      const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      destino = Math.max(0, Math.min(tope(), destino + d));
+      if (!activo) { activo = true; raf = requestAnimationFrame(paso); }
+    };
+    window.addEventListener('wheel', rueda, { passive: false });
+    window.addEventListener('keydown', parar);
+    window.addEventListener('mousedown', parar);
+    return () => {
+      parar();
+      window.removeEventListener('wheel', rueda);
+      window.removeEventListener('keydown', parar);
+      window.removeEventListener('mousedown', parar);
+    };
+  }, []);
+}
+
+// La imagen de cabecera baja mas despacio que la pagina.
+function useParalaje(ref, factor) {
+  useEffect(() => {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const pinta = () => {
+      raf = 0;
+      const el = ref.current;
+      if (el && window.scrollY < window.innerHeight * 1.2) el.style.setProperty('--py', (window.scrollY * factor).toFixed(1) + 'px');
+    };
+    const alMover = () => { if (!raf) raf = requestAnimationFrame(pinta); };
+    window.addEventListener('scroll', alMover, { passive: true });
+    return () => { window.removeEventListener('scroll', alMover); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+}
+
 // ========== HOOKS ==========
 function useReveal(dep) {
   useEffect(() => {
@@ -2264,7 +2370,10 @@ const HERO = { slug: "kindergarten-kreuzgut-viz", img: P.hero };
 function HeroImg() {
   const pr = PROJECT_BY_SLUG[HERO.slug];
   const rotulo = pr ? t(pr.title) + (pr.place ? " — " + pr.place : "") : "";
+  const marco = useRef(null);
+  useParalaje(marco, 0.18);
   return /*#__PURE__*/React.createElement("a", {
+    ref: marco,
     className: "hero-img",
     href: urlProyecto(HERO.slug),
     "aria-label": rotulo
@@ -2275,6 +2384,10 @@ function HeroImg() {
     loading: "eager",
     fetchpriority: "high"
   }), /*#__PURE__*/React.createElement("span", {
+    className: "hero-titulo"
+  }, /*#__PURE__*/React.createElement(TW, { tag: "span", cls: "l1", partes: ["3D Vortex"] }),
+     /*#__PURE__*/React.createElement(TW, { tag: "span", cls: "l2", partes: [t("Architectural Visualization")] })),
+  /*#__PURE__*/React.createElement("span", {
     className: "pie"
   }, rotulo));
 }
@@ -2291,9 +2404,7 @@ function Statement({
     className: "kicker reveal"
   }, /*#__PURE__*/React.createElement("span", {
     className: "bar"
-  }), t("Zürich · Architectural Visualization · EST. 2023")), /*#__PURE__*/React.createElement("h1", {
-    className: "reveal"
-  }, a, /*#__PURE__*/React.createElement("strong", null, b), c), /*#__PURE__*/React.createElement("div", {
+  }), t("Zürich · Architectural Visualization · EST. 2023")), /*#__PURE__*/React.createElement(TW, { tag: "h1", partes: [a, ["strong", b], c] }), /*#__PURE__*/React.createElement("div", {
     className: "under reveal"
   }, /*#__PURE__*/React.createElement("div", {
     className: "tag"
@@ -2437,18 +2548,30 @@ function Tile({
       clase: "w-opts-out"
     }));
 }
+// Colocacion de las tarjetas del portfolio (ref. kononenkogroup.com/work).
+const PATRON_K = [
+  [{ col: 1, span: 5, ar: 'ar-32', baja: '0px' },   { col: 7, span: 6, ar: 'ar-32', baja: '9vw' }],
+  [{ col: 1, span: 3, ar: 'ar-11', baja: '11vw' },  { col: 5, span: 5, ar: 'ar-43', baja: '0px' }],
+  [{ col: 6, span: 6, ar: 'ar-169', baja: '0px' }],
+  [{ col: 4, span: 3, ar: 'ar-11', baja: '0px' }],
+  [{ col: 1, span: 6, ar: 'ar-32', baja: '8vw' },   { col: 8, span: 5, ar: 'ar-32', baja: '0px' }]
+];
 function HomeGallery() {
   const [filter, setFilter] = useState('all');
   const list = useMemo(() => filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.service === filter), [filter]);
-  // Dos columnas, pares a la izquierda e impares a la derecha, con formatos
-  // que se alternan. `order` guarda el orden real para el movil, donde las dos
-  // columnas se funden en una.
-  const cols = useMemo(() => {
-    const c = [[], []];
-    list.forEach((pr, i) => c[i % 2].push([pr, i]));
-    return c;
+  // Filas de una o dos tarjetas que se repiten cada ocho proyectos. Cada
+  // tarjeta dice en que columna empieza (de 12), cuantas ocupa, su formato y
+  // cuanto baja respecto a su vecina: de ahi sale el escalonado.
+  const filas = useMemo(() => {
+    const out = [];
+    let i = 0, k = 0;
+    while (i < list.length) {
+      const pat = PATRON_K[k++ % PATRON_K.length];
+      out.push(pat.map((c, j) => list[i + j] ? [list[i + j], c] : null).filter(Boolean));
+      i += pat.length;
+    }
+    return out;
   }, [list]);
-  const FORMATOS = [['ar-11', 'ar-43', 'ar-32', 'ar-43'], ['ar-43', 'ar-32', 'ar-43', 'ar-11']];
   useReveal(filter);
   const countOf = k => k === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.service === k).length;
   return /*#__PURE__*/React.createElement("section", {
@@ -2470,26 +2593,32 @@ function HomeGallery() {
     className: "n"
   }, countOf(s.k))))), /*#__PURE__*/React.createElement("div", {
     key: filter,
-    className: "cols"
-  }, cols.map((col, ci) => /*#__PURE__*/React.createElement("div", {
-    key: ci,
-    className: "col"
-  }, col.map(([pr, i], k) => /*#__PURE__*/React.createElement("div", {
+    className: "kgrid"
+  }, filas.map((fila, fi) => /*#__PURE__*/React.createElement("div", {
+    key: fi,
+    className: "kfila"
+  }, fila.map(([pr, c]) => /*#__PURE__*/React.createElement("div", {
     key: pr.slug,
-    className: "cel reveal",
-    style: { order: i }
+    className: "kcel reveal",
+    style: { gridColumn: c.col + " / span " + c.span, "--baja": c.baja }
   }, /*#__PURE__*/React.createElement(Tile, {
     lay: "pair",
-    always: true,
     data: {
       ...pr.cover,
-      ar: FORMATOS[ci][k % 4],
+      ar: c.ar,
       t: t(pr.title),
       c: t(pr.cat),
       alt: `${t(pr.title)}${pr.place ? ', ' + pr.place : ''} — ${t(pr.cat)} ${t("by 3D Vortex")}`
     },
     href: urlProyecto(pr.slug)
-  }))))))));
+  }), /*#__PURE__*/React.createElement("a", {
+    className: "kpie",
+    href: urlProyecto(pr.slug)
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "kt"
+  }, t(pr.title)), /*#__PURE__*/React.createElement("span", {
+    className: "kc"
+  }, t(pr.cat))))))))));
 }
 function ProjectInfo({ proj }) {
   const i = INFO[proj.slug];
@@ -2804,7 +2933,7 @@ function Tour360({
     className: "kicker"
   }, /*#__PURE__*/React.createElement("span", {
     className: "bar"
-  }), t("360° Experience")), /*#__PURE__*/React.createElement("h2", null, t("Step "), /*#__PURE__*/React.createElement("em", null, t("inside")), t(" the render."))), /*#__PURE__*/React.createElement("p", null, t("Don't just look at the design — walk through it. Drag to look around, scroll to zoom, and explore each space as if you were standing in it. On your phone, go immersive and look around by simply moving your device."))), /*#__PURE__*/React.createElement("div", {
+  }), t("360° Experience")), /*#__PURE__*/React.createElement(TW, { partes: [t("Step "), ["em", t("inside")], t(" the render.")] })), /*#__PURE__*/React.createElement("p", null, t("Don't just look at the design — walk through it. Drag to look around, scroll to zoom, and explore each space as if you were standing in it. On your phone, go immersive and look around by simply moving your device."))), /*#__PURE__*/React.createElement("div", {
     className: "pano-frame reveal"
   }, /*#__PURE__*/React.createElement(Pano360, {
     key: active.id,
@@ -3334,9 +3463,7 @@ function Services() {
     id: "services"
   }, /*#__PURE__*/React.createElement("div", {
     className: "wrap"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "reveal"
-  }, t("Three ways we "), /*#__PURE__*/React.createElement("em", null, t("render")), t(" your practice.")), list.map((s, i) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(TW, { partes: [t("Three ways we "), ["em", t("render")], t(" your practice.")] }), list.map((s, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
     className: "svc-row reveal"
   }, /*#__PURE__*/React.createElement("div", {
@@ -3363,7 +3490,7 @@ function CTA() {
     className: "cta-block"
   }, /*#__PURE__*/React.createElement("div", {
     className: "wrap"
-  }, /*#__PURE__*/React.createElement("h3", null, t("Interested in starting a project? Feel free to "), /*#__PURE__*/React.createElement("em", null, t("contact us")), t(" for more information.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(TW, { tag: "h3", partes: [t("Interested in starting a project? Feel free to "), ["em", t("contact us")], t(" for more information.")] }), /*#__PURE__*/React.createElement("div", {
     className: "links"
   }, /*#__PURE__*/React.createElement("a", {
     className: "link",
@@ -3399,7 +3526,7 @@ function About() {
       verticalAlign: 'middle',
       marginRight: 12
     }
-  }), t("About · 3DVortex")), /*#__PURE__*/React.createElement("h2", null, t("A studio of architects, engineers & "), /*#__PURE__*/React.createElement("em", null, t("image‑makers")), ".")), /*#__PURE__*/React.createElement("div", {
+  }), t("About · 3DVortex")), /*#__PURE__*/React.createElement(TW, { partes: [t("A studio of architects, engineers & "), ["em", t("image‑makers")], "."] })), /*#__PURE__*/React.createElement("div", {
     className: "reveal"
   }, /*#__PURE__*/React.createElement("p", null, t("Located in the dynamic heart of Zürich, our team comprises passionate architects and engineers who are experts in their field — and deeply understand the needs and challenges of architectural studios.")), /*#__PURE__*/React.createElement("p", null, t("Our journey has been enriched by enthusiasm for emerging technologies and a commitment to precision and innovation. We stand as a partner to architectural practices, offering services designed to enhance project efficiency and creativity, one pixel at a time.")), /*#__PURE__*/React.createElement("div", {
     className: "facts"
@@ -3464,7 +3591,7 @@ function Contact() {
       color: 'var(--muted)',
       marginBottom: 20
     }
-  }, t("Contact Us · We'd love to hear from you")), /*#__PURE__*/React.createElement("h2", null, t("Let's "), /*#__PURE__*/React.createElement("em", null, t("render")), t(" the building you're about to build.")), /*#__PURE__*/React.createElement("div", {
+  }, t("Contact Us · We'd love to hear from you")), /*#__PURE__*/React.createElement(TW, { partes: [t("Let's "), ["em", t("render")], t(" the building you're about to build.")] }), /*#__PURE__*/React.createElement("div", {
     className: "addr"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "k"
@@ -3809,6 +3936,7 @@ function App() {
   const [panoId, setPanoId] = useState(null);
   const route = useRoute();
   useEnlacesInternos();
+  useScrollSuave();
   let view = 'home',
     slug = null;
   if (route.indexOf('#/360') === 0) view = 'tour';else if (route.indexOf('#/p/') === 0) {
