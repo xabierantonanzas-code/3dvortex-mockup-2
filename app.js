@@ -2231,18 +2231,26 @@ function useParalajeFotos(dep) {
 function useReveal(dep) {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal:not(.in)");
-    const io = new IntersectionObserver(entries => {
+    const alVer = io => entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.classList.add("in");
           io.unobserve(e.target);
         }
       });
-    }, {
+    };
+    const io = new IntersectionObserver(e => alVer(io)(e), {
       threshold: .08
     });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
+    // Los titulares que entran palabra a palabra esperan a estar bien dentro
+    // de la pantalla: si arrancan asomando por abajo, cuando se llega a
+    // mirarlos la animacion ya va por el final y parece un tiron.
+    const ioPal = new IntersectionObserver(e => alVer(ioPal)(e), {
+      threshold: .55,
+      rootMargin: "0px 0px -9% 0px"
+    });
+    els.forEach(el => (el.classList.contains("pal") ? ioPal : io).observe(el));
+    return () => { io.disconnect(); ioPal.disconnect(); };
   }, [dep]);
 }
 // La ruta completa, para enterarnos tambien de los cambios de /… a /de/…,
