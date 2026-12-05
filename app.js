@@ -2259,6 +2259,25 @@ function Nav({ lang, setLang }) {
     cls: "lang m-lang"
   }))));
 }
+// Imagen de cabecera de la portada. Es un enlace a la ficha del proyecto.
+const HERO = { slug: "kindergarten-kreuzgut-viz", img: P.hero };
+function HeroImg() {
+  const pr = PROJECT_BY_SLUG[HERO.slug];
+  const rotulo = pr ? t(pr.title) + (pr.place ? " — " + pr.place : "") : "";
+  return /*#__PURE__*/React.createElement("a", {
+    className: "hero-img",
+    href: urlProyecto(HERO.slug),
+    "aria-label": rotulo
+  }, /*#__PURE__*/React.createElement(Pic, {
+    src: HERO.img,
+    sizes: "100vw",
+    alt: rotulo + (pr ? " — " + t(pr.cat) + " " + t("by 3D Vortex") : ""),
+    loading: "eager",
+    fetchpriority: "high"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "pie"
+  }, rotulo));
+}
 function Statement({
   headlineKey
 }) {
@@ -2421,7 +2440,15 @@ function Tile({
 function HomeGallery() {
   const [filter, setFilter] = useState('all');
   const list = useMemo(() => filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.service === filter), [filter]);
-  const rows = useMemo(() => buildHomeRows(list), [list]);
+  // Dos columnas, pares a la izquierda e impares a la derecha, con formatos
+  // que se alternan. `order` guarda el orden real para el movil, donde las dos
+  // columnas se funden en una.
+  const cols = useMemo(() => {
+    const c = [[], []];
+    list.forEach((pr, i) => c[i % 2].push([pr, i]));
+    return c;
+  }, [list]);
+  const FORMATOS = [['ar-11', 'ar-43', 'ar-32', 'ar-43'], ['ar-43', 'ar-32', 'ar-43', 'ar-11']];
   useReveal(filter);
   const countOf = k => k === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.service === k).length;
   return /*#__PURE__*/React.createElement("section", {
@@ -2441,25 +2468,28 @@ function HomeGallery() {
     onClick: () => setFilter(s.k)
   }, t(s.l), /*#__PURE__*/React.createElement("span", {
     className: "n"
-  }, countOf(s.k))))), rows.map((row, ri) => /*#__PURE__*/React.createElement("div", {
-    key: filter + '-' + ri,
-    className: `row ${row.layout} reveal`
-  }, row.items.map(pr => {
-    const meta = t(pr.cat);
-    return /*#__PURE__*/React.createElement(Tile, {
-      key: pr.slug,
-      lay: row.layout,
-      always: true,
-      data: {
-        ...pr.cover,
-        ar: row.layout === 'full' ? 'ar-169' : 'ar-43',
-        t: t(pr.title),
-        c: meta,
-        alt: `${t(pr.title)}${pr.place ? ', ' + pr.place : ''} — ${t(pr.cat)} ${t("by 3D Vortex")}`
-      },
-      href: urlProyecto(pr.slug)
-    });
-  })))));
+  }, countOf(s.k))))), /*#__PURE__*/React.createElement("div", {
+    key: filter,
+    className: "cols"
+  }, cols.map((col, ci) => /*#__PURE__*/React.createElement("div", {
+    key: ci,
+    className: "col"
+  }, col.map(([pr, i], k) => /*#__PURE__*/React.createElement("div", {
+    key: pr.slug,
+    className: "cel reveal",
+    style: { order: i }
+  }, /*#__PURE__*/React.createElement(Tile, {
+    lay: "pair",
+    always: true,
+    data: {
+      ...pr.cover,
+      ar: FORMATOS[ci][k % 4],
+      t: t(pr.title),
+      c: t(pr.cat),
+      alt: `${t(pr.title)}${pr.place ? ', ' + pr.place : ''} — ${t(pr.cat)} ${t("by 3D Vortex")}`
+    },
+    href: urlProyecto(pr.slug)
+  }))))))));
 }
 function ProjectInfo({ proj }) {
   const i = INFO[proj.slug];
@@ -3862,7 +3892,7 @@ function App() {
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, {
     lang: lang,
     setLang: setLang
-  }), view === 'home' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Statement, {
+  }), view === 'home' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(HeroImg, null), /*#__PURE__*/React.createElement(Statement, {
     headlineKey: tw.headline
   }), /*#__PURE__*/React.createElement(HomeGallery, null), /*#__PURE__*/React.createElement(Pull, {
     showStats: tw.showStats
